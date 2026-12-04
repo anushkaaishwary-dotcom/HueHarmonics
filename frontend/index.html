@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HueHarmonics | AI Creative Studio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- LOGIN / SIGNUP SCREEN -->
+    <section id="authScreen" class="auth-screen">
+
+        <div class="auth-decoration decoration-one"></div>
+        <div class="auth-decoration decoration-two"></div>
+
+        <div class="auth-card glass">
+
+            <div class="brand">
+                <div class="brand-icon">H</div>
+                <span>HueHarmonics</span>
+            </div>
+
+            <div class="auth-heading">
+                <p class="eyebrow">YOUR CREATIVE SPACE</p>
+                <h1 id="authTitle">Create something<br><span>beautiful.</span></h1>
+                <p id="authSubtitle">Your imagination, enhanced by AI.</p>
+            </div>
+
+            <div class="auth-tabs">
+                <button id="signupTab" class="tab active">Sign up</button>
+                <button id="loginTab" class="tab">Log in</button>
+            </div>
+
+            <form id="authForm">
+
+                <div id="nameField" class="form-group">
+                    <label for="username">Your name</label>
+                    <input type="text" id="username" placeholder="Enter your name">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" placeholder="you@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+
+                <p id="authMessage" class="message"></p>
+
+                <button type="submit" class="primary-btn" id="authSubmit">
+                    Create account <span>→</span>
+                </button>
+
+            </form>
+
+            <p class="auth-footer">
+                Where creativity meets intelligence.
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- HOME SCREEN -->
+    <section id="homeScreen" class="home-screen hidden">
+
+        <header class="navbar glass">
+            <div class="brand">
+                <div class="brand-icon">H</div>
+                <span>HueHarmonics</span>
+            </div>
+
+            <div class="nav-right">
+                <span class="studio-label">AI CREATIVE STUDIO</span>
+                <button id="logoutBtn" class="logout-btn">Log out ↗</button>
+            </div>
+        </header>
+
+
+        <main class="main-content">
+
+            <section class="welcome-section">
+                <div>
+                    <p class="eyebrow">YOUR PERSONAL CREATIVE STUDIO</p>
+                    <h1>Hello, <span id="displayUsername">Creator</span> ✨</h1>
+                    <p class="welcome-subtitle">
+                        Let's turn your imagination into something extraordinary.
+                    </p>
+                </div>
+
+                <div class="welcome-decoration">✦</div>
+            </section>
+
+
+            <section class="editor-card glass">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">LET'S GET CREATIVE</p>
+                        <h2>Bring your vision to life.</h2>
+                        <p>Upload an image and tell us what you'd like to change.</p>
+                    </div>
+                    <span class="sparkle">✧</span>
+                </div>
+
+
+                <!-- IMAGE UPLOAD -->
+                <div class="upload-area" id="uploadArea">
+
+                    <input type="file" id="imageInput" accept="image/*" hidden>
+
+                    <div id="uploadPlaceholder">
+                        <div class="upload-icon">↑</div>
+                        <h3>Drop your image here</h3>
+                        <p>or click below to browse your files</p>
+
+                        <button type="button" id="browseBtn" class="secondary-btn">
+                            Choose an image
+                        </button>
+
+                        <span class="upload-note">PNG, JPG or JPEG</span>
+                    </div>
+
+                    <div id="imagePreviewContainer" class="preview-container hidden">
+                        <img id="imagePreview" alt="Selected image preview">
+                        <button type="button" id="removeImageBtn" class="remove-btn">
+                            ✕
+                        </button>
+                        <p id="imageName"></p>
+                    </div>
+
+                </div>
+
+
+                <!-- PROMPT AREA -->
+                <div class="prompt-section">
+
+                    <div class="prompt-heading">
+                        <label for="promptInput">Describe your vision</label>
+                        <span>✧ AI PROMPT</span>
+                    </div>
+
+                    <textarea
+                        id="promptInput"
+                        rows="3"
+                        placeholder="E.g. Give this image a dreamy lavender aesthetic with soft lighting..."
+                    ></textarea>
+
+                    <div class="improve-prompt">
+                        <button type="button" id="improvePromptBtn" class="secondary-btn improve-btn">
+                            ✨ Improve Prompt with AI
+                        </button>
+                        <p id="improvePromptMessage" class="improve-message" aria-live="polite"></p>
+                    </div>
+
+                    <div class="prompt-bottom">
+                        <p>Be creative. Describe the changes you want.</p>
+                        <button id="generateBtn" class="primary-btn generate-btn">
+                            ✨ Generate
+                        </button>
+                    </div>
+
+                </div>
+
+                <div id="resultArea" class="result-area hidden">
+                    <p id="resultMessage" class="result-message" aria-live="polite"></p>
+
+                    <div id="compareBlock" class="compare-block hidden">
+                        <h2>Your Edited Image</h2>
+
+                        <div id="compare" class="compare">
+                            <img id="compareAfter" class="compare-after" alt="Edited image">
+
+                            <div class="compare-before-wrap">
+                                <img id="compareBefore" class="compare-before" alt="Original image">
+                            </div>
+
+                            <span class="compare-label compare-label-before">BEFORE</span>
+                            <span class="compare-label compare-label-after">AFTER</span>
+                            <span class="compare-divider" aria-hidden="true"></span>
+
+                            <input
+                                id="compareSlider"
+                                class="compare-range"
+                                type="range"
+                                min="0"
+                                max="100"
+                                value="50"
+                                aria-label="Reveal more of the original or edited image"
+                            >
+                        </div>
+
+                        <a id="downloadResult" class="primary-btn download-btn" download="hueharmonics-edited.png">
+                            Download Image ↓
+                        </a>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <footer class="home-footer">
+                <span>HueHarmonics © 2026</span>
+                <span>Designed for imagination ✦</span>
+            </footer>
+
+        </main>
+    </section>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
