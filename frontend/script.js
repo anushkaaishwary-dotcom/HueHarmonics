@@ -314,7 +314,7 @@ improvePromptBtn.addEventListener("click", async () => {
     try {
 
         const response = await fetch(
-           "https://hueharmonics.onrender.com/improve-prompt",
+           "https://hueharmonics-1.onrender.com/improve-prompt",
             {
                 method: "POST",
                 headers: {
@@ -491,7 +491,7 @@ generateBtn.addEventListener("click", async () => {
         // Send request to FastAPI
 
         const response = await fetch(
-            "https://hueharmonics.onrender.com/generate-image",
+            "https://hueharmonics-1.onrender.com/generate-image",
             {
                 method: "POST",
                 body: formData
